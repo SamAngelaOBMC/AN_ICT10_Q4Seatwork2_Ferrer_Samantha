@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Directory</title>
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body{
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(140deg, #eef3ff, #f7f9ff);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 70px;
+            margin: 0;
+        }
+        .main{
+            background: #ffffff;
+            width: 400px;
+            padding: 28px 26px;
+            border-radius: 14px;
+            box-shadow: 0 8px 22px rgba(0, 0, 60, 0.08);
+            text-align: left;
+            border-bottom: 4px solid #0d1b2a;
+        }
+        h2{
+            margin-bottom: 16px;
+            color: #0d1b2a;
+            font-weight: 600;
+            font-size: 20px;
+            text-align: center;
+        }
+        input{
+            font-family: 'Poppins', sans-serif;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #d6dbe5;
+            border-radius: 6px;
+            background: #f8faff;
+            font-size: 13px;
+        }
+        input:focus{
+            border-color: #223a5e;
+            background: #ffffff;
+            outline: none;
+        }
+        .buttons{
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        button{
+            font-family: 'Poppins', sans-serif;
+            flex: 1;
+            padding: 9px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        #btnAdd{
+            background: #0d1b2a;
+            color: white;
+        }
+        #btnAdd:hover{
+            background: #1b2f47;
+        }
+        #btnShow{
+            background: #edf1f7;
+            color: #0d1b2a;
+        }
+        #btnShow:hover{
+            background: #dde3ec;
+        }
+        #listBox{
+            display: none;
+            margin-top: 12px;
+        }
+        .item {
+            background: #f2f5fb;
+            padding: 9px;
+            margin-top: 6px;
+            border-left: 3px solid #0d1b2a;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main">
+        <h2>Grade 10 Classmate System</h2>
+
+        <input id="name" placeholder="Name">
+        <input id="section" placeholder="Section">
+        <input id="favorite_subject" placeholder="Favorite Subject">
+
+        <div class="buttons">
+            <button id="btnAdd" py-click="save_student">Add</button>
+            <button id="btnShow" py-click="toggle_students">Show</button>
+        </div>
+
+        <div id="listBox">
+            <div id="studentList"></div>
+        </div>
+    </div>
+
+    <script type="py" src="main.py"></script>
+</body>
+</html>
